@@ -295,7 +295,7 @@ inquiry(lsi_private_t *lsi, sd_private_t *sd)
     lsi->table->msg_in_len = __cpu_to_le32(0x1);
     
     lsi->table->id = __cpu_to_le32((sd->id << 16));
-    lsi->table->id_addr = __cpu_to_le32(&lsi->scripts_iova[0x2]);
+    lsi->table->id_addr = __cpu_to_le32((uintptr_t)&lsi->scripts_iova[0x2]);
     
     /* Write DSP to start DMA engine */    
     uint32_t dsp = (uintptr_t)lsi->scripts_iova;
@@ -351,7 +351,7 @@ read_capacity(lsi_private_t *lsi, sd_private_t *sd)
     lsi->table->msg_in_len = __cpu_to_le32(0x1);
     
     lsi->table->id = __cpu_to_le32((sd->id << 16));
-    lsi->table->id_addr = __cpu_to_le32(&lsi->scripts_iova[0x2]);
+    lsi->table->id_addr = __cpu_to_le32((uintptr_t)&lsi->scripts_iova[0x2]);
     
     /* Write DSP to start DMA engine */    
     uint32_t dsp = (uintptr_t)lsi->scripts_iova;
@@ -391,7 +391,7 @@ test_unit_ready(lsi_private_t *lsi, sd_private_t *sd)
     lsi->table->msg_in_len = __cpu_to_le32(0x1);
 
     lsi->table->id = __cpu_to_le32((sd->id << 16));
-    lsi->table->id_addr = __cpu_to_le32(&lsi->scripts_iova[0x12]);
+    lsi->table->id_addr = __cpu_to_le32((uintptr_t)&lsi->scripts_iova[0x12]);
 
     /* Write DSP to start DMA engine */    
     uint32_t dsp = (uintptr_t)&lsi->scripts_iova[0x10];
@@ -468,7 +468,7 @@ ob_sd_read_sector(lsi_private_t *lsi, sd_private_t *sd, int offset)
     lsi->table->msg_in_len = __cpu_to_le32(0x2);
     
     lsi->table->id = __cpu_to_le32((sd->id << 16));
-    lsi->table->id_addr = __cpu_to_le32(&lsi->scripts_iova[0x22]);
+    lsi->table->id_addr = __cpu_to_le32((uintptr_t)&lsi->scripts_iova[0x22]);
     
     /* Write DSP to start DMA engine */    
     dsp = (uintptr_t)&lsi->scripts_iova[0x20];
@@ -695,7 +695,7 @@ ob_lsi_init(const char *path, uint64_t mmio, uint64_t ram)
     set_int_property(ph, "#size-cells", 0);
 
     /* Initialise SCRIPTS */
-    lsi->mmio = (uint8_t *)(uint32_t)mmio;
+    lsi->mmio = (uint8_t *)(uintptr_t)mmio;
     init_scripts(lsi);
     init_table(lsi);
 
