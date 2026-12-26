@@ -1601,7 +1601,7 @@ static void ob_configure_pci_bridge(pci_addr addr,
                                     unsigned long *io_base,
                                     int primary_bus, pci_config_t *config)
 {
-    unsigned long old_mem_base, old_io_base, io_scan_limit;
+    unsigned long old_mem_base, old_io_base, mem_scan_limit, io_scan_limit;
     uint16_t cmd;
     phandle_t ph;
 
@@ -1647,6 +1647,10 @@ static void ob_configure_pci_bridge(pci_addr addr,
     io_scan_limit = *io_base + 0xffff;
     pci_config_write16(addr, PCI_IO_LIMIT_UPPER, (io_scan_limit >> 16));
     pci_config_write8(addr, PCI_IO_LIMIT, (io_scan_limit >> 8) & ~(0xf));
+
+    /* Likewise for drivers that access their memory BARs */
+    mem_scan_limit = *mem_base + 0xfffffff;
+    pci_config_write16(addr, PCI_MEMORY_LIMIT, (mem_scan_limit >> 16) & ~(0xf));
 
     /* make pci bridge parent device, prepare for recursion */
     
