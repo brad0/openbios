@@ -790,6 +790,20 @@ dma_alloc(void)
     }
 }
 
+/* ( virt size cacheable? -- devaddr ) */
+static void
+dma_map_in(void)
+{
+    ucell virt, mode;
+
+    POP();
+    POP();
+    virt = POP();
+
+    /* The IOMMU is not enabled, so devices use physical addresses */
+    PUSH(ofmem_translate(virt, &mode));
+}
+
 /* ( virt devaddr size -- ) */
 static void
 dma_sync(void)
@@ -815,6 +829,8 @@ arch_init( void )
 
     bind_func("sparc64-dma-alloc", dma_alloc);
     feval("['] sparc64-dma-alloc to (dma-alloc)");
+    bind_func("sparc64-dma-map-in", dma_map_in);
+    feval("['] sparc64-dma-map-in to (dma-map-in)");
     bind_func("sparc64-dma-sync", dma_sync);
     feval("['] sparc64-dma-sync to (dma-sync)");
 
